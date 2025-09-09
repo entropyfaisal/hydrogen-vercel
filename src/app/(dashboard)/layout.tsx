@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, Roboto } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
-import { NavMenu } from "@/components/navigation-menu";
+import { NavMenu } from "@/components/navbar/navigation-menu";
 
 const inter = Inter({ subsets: ["latin"] });
 
