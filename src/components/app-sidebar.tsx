@@ -1,3 +1,4 @@
+"use client";
 import React from "react";
 import {
   Sidebar,
@@ -11,6 +12,8 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarSeparator,
+  SidebarTrigger,
+  useSidebar,
 } from "./ui/sidebar";
 import {
   ArrowLeftIcon,
@@ -22,6 +25,7 @@ import {
   LabIcon,
   LogIcon,
   CogIcon,
+  ArrowRightIcon,
 } from "./ui/icons";
 import Link from "next/link";
 
@@ -41,12 +45,30 @@ export const AppSidebar = () => {
     { name: "Logs", icon: LogIcon },
   ];
 
+  const { open, setOpen } = useSidebar();
+
   return (
-    <Sidebar className="">
+    <Sidebar collapsible="icon" className="" variant="sidebar">
       <SidebarHeader className="p-4">
         <div className="flex justify-between items-center">
-          <EntropyLogo />
-          <ArrowLeftIcon />
+          {open ? (
+            <>
+              <EntropyLogo />
+              <ArrowLeftIcon
+                onClick={() => {
+                  setOpen(!open);
+                }}
+                className="hover:bg-backgrounds-medium hover:border hover:rounded cursor-pointer w-6 h-6"
+              />
+            </>
+          ) : (
+            <ArrowRightIcon
+              onClick={() => {
+                setOpen(true);
+              }}
+              className="hover:bg-backgrounds-medium hover:border hover:rounded cursor-pointer w-6 h-6"
+            />
+          )}
         </div>
       </SidebarHeader>
       <SidebarContent>
