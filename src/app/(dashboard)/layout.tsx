@@ -29,7 +29,7 @@ export default function RootLayout({
         >
           <AppSidebar />
 
-          <main className="overflow-hidden w-full">
+          <main className="w-full">
             <NavMenu />
             <div className="p-10">{children}</div>
           </main>

@@ -2,8 +2,8 @@
 module.exports = {
   darkMode: ["class"],
   content: [
-    "./src/app/**/*.{js,ts,jsx,tsx}", // App Router
-    "./src/components/**/*.{js,ts,jsx,tsx}", // Your components
+    "./src/app/**/*.{js,ts,jsx,tsx,mdx}", // App Router
+    "./src/components/**/*.{js,ts,jsx,tsx,mdx}", // Your components
   ],
   theme: {
     extend: {
@@ -155,7 +155,25 @@ module.exports = {
       borderRadius: {
         "radius-md": "8px",
       },
+      fontSize: {
+        "3xs": ["8px", { lineHeight: "14px", letterSpacing: "0" }],
+        "2xs": ["10px", { lineHeight: "15px", letterSpacing: "0.01em" }],
+        xs: ["12px", { lineHeight: "18px", letterSpacing: "0" }],
+        sm: ["14px", { lineHeight: "21px", letterSpacing: "-0.005em" }],
+        md: ["16px", { lineHeight: "24px", letterSpacing: "-0.011em" }],
+        lg: ["18px", { lineHeight: "27px", letterSpacing: "-0.014em" }],
+        xl: ["20px", { lineHeight: "30px", letterSpacing: "-0.016em" }],
+        "2xl": ["24px", { lineHeight: "36px", letterSpacing: "-0.02em" }],
+        "3xl": ["30px", { lineHeight: "45px", letterSpacing: "-0.021em" }],
+        "4xl": ["36px", { lineHeight: "51.43px", letterSpacing: "-0.022em" }],
+        "5xl": ["48px", { lineHeight: "68.57px", letterSpacing: "-0.022em" }],
+        "6xl": ["60px", { lineHeight: "85.71px", letterSpacing: "-0.022em" }],
+        "7xl": ["72px", { lineHeight: "102.86px", letterSpacing: "-0.022em" }],
+      },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [
+    require("tailwindcss-animate"),
+    require("@tailwindcss/container-queries"),
+  ],
 };

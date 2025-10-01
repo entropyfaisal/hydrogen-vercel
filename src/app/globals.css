@@ -37,6 +37,94 @@
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
+    --primary-green-dark: #b3ccb3;
+    --primary-green-dark-active: #e7eee7;
+    --primary-green-dark-hover: #c8dac8;
+    --primary-green-light: #113111;
+    --primary-green-light-active: #194819;
+    --primary-green-light-hover: #143d14;
+    --primary-green-normal: #478547;
+    --primary-green-normal-active: #619461;
+    --primary-green-normal-hover: #478547;
+    --primary-green-subtle-background: rgba(38, 110, 38, 0.15);
+
+    --secondary-blue-dark: #bad2d8;
+    --secondary-blue-dark-active: #e9f0f2;
+    --secondary-blue-dark-hover: #cedfe4;
+    --secondary-blue-light: #1a3942;
+    --secondary-blue-light-active: #26535f;
+    --secondary-blue-light-hover: #204750;
+    --secondary-blue-normal: #3a8092;
+    --secondary-blue-normal-active: #6fa2ae;
+    --secondary-blue-normal-hover: #5793a2;
+    --secondary-blue-subtle-background: #e9f0f2;
+
+    --tertiary-purple-dark: #c1c3dc;
+    --tertiary-purple-dark-active: #ebebf4;
+    --tertiary-purple-dark-hover: #d1d3e6;
+    --tertiary-purple-light: #212445;
+    --tertiary-purple-light-active: #2f3465;
+    --tertiary-purple-light-hover: #272b53;
+    --tertiary-purple-normal: #49509c;
+    --tertiary-purple-normal-active: #787db5;
+    --tertiary-purple-normal-hover: #646aaa;
+    --tertiary-purple-subtle-background: rgba(73, 80, 156, 0.15);
+
+    --text-main-text: #141414;
+    --text-sub-text: #2d2d2d;
+    --text-inverse-text: #fafafa;
+    --text-sub-text-dark: #484747;
+    --text-sub-text-dark-2: #807f7f;
+    --text-sub-text-light: #5e5e5e;
+
+    --backgrounds-globe-background: #ffffff;
+    --backgrounds-main-background: #ffffff;
+    --backgrounds-medium: #f7f7f7;
+    --backgrounds-medium-2: #e8e8e8;
+    --backgrounds-sub-light: #f0f0f0;
+    --backgrounds-main-light: #c4c4c4;
+    --backgrounds-main-light-hover: #575757;
+    --backgrounds-white-background: #3d3c3c;
+    --backgrounds-white-hover: #171717;
+    --backgrounds-white-clicked: #1c1c1c;
+    --backgrounds-lighter: #bababa;
+    --backgrounds-extra-lighter: #a6a6a6;
+    --backgrounds-great-extra-lighter: #6b6b6b;
+    --backgrounds-subtle-background: rgba(204, 204, 204, 0.25);
+    --backgrounds-subtle-fill: #e8e8e8;
+    --backgrounds-subtle-fill-linear-use: rgba(232, 232, 232, 0);
+    --backgrounds-drawer-subtle-background: rgba(227, 227, 227, 0.5);
+    --backgrounds-field-fill: rgba(222, 222, 222, 0);
+
+    --borders-main-light: #5c5c5c;
+    --borders-sub-light: #e1e1e1;
+    --borders-main-dark: #666464;
+    --borders-sub-dark: #dedede;
+    --borders-sub-dark-2: #dedede;
+    --borders-main-dark-3: #c2c2c2;
+    --borders-main-dark-4: #666464;
+    --borders-main-dark-5: #c2c2c2;
+    --borders-heavy-border-light: #737373;
+    --borders-white: #1c1c1c;
+
+    --icons-main-light: #5c5c5c;
+    --icons-heavy-light: #737373;
+    --icons-sub-light: #c2c2c2;
+    --icons-sub-heavy: #737373;
+    --icons-main-dark: #666464;
+    --icons-main-dark-3: #c2c2c2;
+    --icons-sub-dark: #dedede;
+    --icons-white-clicked: #1c1c1c;
+    --icons-white-hover: #171717;
+    --icons-white-background: #3d3c3c;
+
+    --status-subtle-green: #ecfdf5;
+    --status-green: #059669;
+    --status-yellow: #d97706;
+    --status-subtle-red: #fef2f2;
+    --status-red: #dc2626;
+    --status-subtle-yellow: #fffbeb;
+    --status-blue: #007aff;
   }
   .dark {
     --background: 0 0% 3.9%;
@@ -80,5 +168,45 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+
+  .font-size-3xs {
+    @apply text-[8px] leading-[14px] tracking-[0];
+  }
+  .font-size-2xs {
+    @apply text-[10px] leading-[15px] tracking-[0.01em];
+  }
+  .font-size-xs {
+    @apply text-[12px] leading-[18px] tracking-[0];
+  }
+  .font-size-sm {
+    @apply text-[14px] leading-[21px] tracking-[-0.005em];
+  }
+  .font-size-md {
+    @apply text-[16px] leading-[24px] tracking-[-0.011em];
+  }
+  .font-size-lg {
+    @apply text-[18px] leading-[27px] tracking-[-0.014em];
+  }
+  .font-size-xl {
+    @apply text-[20px] leading-[30px] tracking-[-0.016em];
+  }
+  .font-size-2xl {
+    @apply text-[24px] leading-[36px] tracking-[-0.02em];
+  }
+  .font-size-3xl {
+    @apply text-[30px] leading-[45px] tracking-[-0.021em];
+  }
+  .font-size-4xl {
+    @apply text-[36px] leading-[51.43px] tracking-[-0.022em];
+  }
+  .font-size-5xl {
+    @apply text-[48px] leading-[68.57px] tracking-[-0.022em];
+  }
+  .font-size-6xl {
+    @apply text-[60px] leading-[85.71px] tracking-[-0.022em];
+  }
+  .font-size-7xl {
+    @apply text-[72px] leading-[102.86px] tracking-[-0.022em];
   }
 }

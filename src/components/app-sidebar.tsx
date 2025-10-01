@@ -28,24 +28,49 @@ import {
   ArrowRightIcon,
 } from "./ui/icons";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export const AppSidebar = () => {
   const mainItems = [
-    { name: "Overview", icon: HouseIcon },
-    { name: "Insights", icon: ChartIcon },
+    { name: "Overview", icon: HouseIcon, url: "/" },
+    { name: "Insights", icon: ChartIcon, url: "/insights" },
   ];
 
   const creationItems = [
-    { name: "Data Preparation", icon: LabIcon },
-    { name: "Chatbots", icon: BrainIcon },
+    { name: "Data Preparation", icon: LabIcon, url: "/data-preparation" },
+    { name: "Chatbots", icon: BrainIcon, url: "/chatbots" },
   ];
 
   const adminItems = [
-    { name: "User management", icon: UsersIcon },
-    { name: "Logs", icon: LogIcon },
+    { name: "User management", icon: UsersIcon, url: "/users" },
+    { name: "Logs", icon: LogIcon, url: "logs" },
   ];
 
+  const menuItems = {
+    main: [
+      { name: "Overview", icon: HouseIcon, url: "/" },
+      { name: "Insights", icon: ChartIcon, url: "/insights" },
+    ],
+    creation: [
+      { name: "Data Preparation", icon: LabIcon, url: "/data-preparation" },
+      { name: "Chatbots", icon: BrainIcon, url: "/chatbots" },
+    ],
+
+    admin: [
+      { name: "User management", icon: UsersIcon, url: "/users" },
+      { name: "Logs", icon: LogIcon, url: "logs" },
+    ],
+  };
+
+  const groupLabels: Record<keyof typeof menuItems, string> = {
+    main: "Main",
+    creation: "Creation",
+    admin: "Admin",
+  };
+
   const { open, setOpen } = useSidebar();
+
+  const pathname = usePathname();
 
   return (
     <Sidebar collapsible="icon" className="" variant="sidebar">
@@ -53,7 +78,7 @@ export const AppSidebar = () => {
         <div className="flex justify-between items-center">
           {open ? (
             <>
-              <EntropyLogo />
+              <EntropyLogo className="h-4" />
               <ArrowLeftIcon
                 onClick={() => {
                   setOpen(!open);
@@ -72,60 +97,38 @@ export const AppSidebar = () => {
         </div>
       </SidebarHeader>
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Main</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {mainItems.map((item, index) => (
-                <SidebarMenuItem key={index}>
-                  {" "}
-                  <SidebarMenuButton asChild>
-                    <Link href={"#"}>
-                      <item.icon />
-                      <span>{item.name}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-        <SidebarSeparator />
-        <SidebarGroup>
-          <SidebarGroupLabel>Creation</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {creationItems.map((item, index) => (
-                <SidebarMenuItem>
-                  <SidebarMenuButton asChild>
-                    <Link href={"#"}>
-                      <item.icon />
-                      <span>{item.name}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-        <SidebarSeparator />
-        <SidebarGroup>
-          <SidebarGroupLabel>Admin</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {adminItems.map((item, index) => (
-                <SidebarMenuItem>
-                  <SidebarMenuButton asChild>
-                    <Link href={"#"}>
-                      <item.icon />
-                      <span>{item.name}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        {Object.entries(menuItems).map(([key, items], groupIndex) => (
+          <React.Fragment key={key}>
+            {groupIndex > 0 && <SidebarSeparator />}
+            <SidebarGroup>
+              <SidebarGroupLabel className={`${!open && "mx-auto"}`}>
+                {groupLabels[key as keyof typeof menuItems]}
+              </SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {items.map((item, index) => (
+                    <SidebarMenuItem
+                      className={`${!open && "flex justify-center"}`}
+                      key={index}
+                    >
+                      <SidebarMenuButton
+                        isActive={
+                          pathname.split("/")[1] === item.url.split("/")[1]
+                        }
+                        asChild
+                      >
+                        <Link href={item.url}>
+                          <item.icon />
+                          <span>{item.name}</span>
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          </React.Fragment>
+        ))}
       </SidebarContent>
       <SidebarSeparator />
       <SidebarFooter className="">
