@@ -1,14 +1,14 @@
-import React from "react";
+import type React from "react";
 
 export const InputWrapper = ({
-  children,
-  ...props
+	children,
+	...props
 }: {
-  children: React.ReactNode;
+	children: React.ReactNode;
 } & React.HTMLAttributes<HTMLDivElement>) => {
-  return (
-    <div className="grid gap-2" {...props}>
-      {children}
-    </div>
-  );
+	return (
+		<div className="grid gap-2" {...props}>
+			{children}
+		</div>
+	);
 };
